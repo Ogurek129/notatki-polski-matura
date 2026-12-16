@@ -280,6 +280,58 @@
       color: #ffffff;
       border-color: #0f766e;
     }
+    body.dark {
+      background: #11161c;
+      color: #e6edf3;
+    }
+    body.dark .mobile-topbar {
+      background: rgba(22, 29, 38, 0.96);
+      border-bottom-color: #323f4b;
+    }
+    body.dark .nav-btn {
+      background: #1b222c;
+      color: #e6edf3;
+      border-color: #323f4b;
+    }
+    body.dark .nav-btn-pdf {
+      background: #1d5c8a;
+      color: #ffffff;
+      border-color: #1d5c8a;
+    }
+    body.dark h1, body.dark h3, body.dark strong {
+      color: #f0f4f8;
+    }
+    body.dark .doc-subtitle {
+      color: #9fb3c8;
+    }
+    body.dark td {
+      border-color: #323f4b;
+    }
+    body.dark tr:nth-child(even) td {
+      background: #161d26;
+    }
+    body.dark .card {
+      background: #1b222c;
+      border-color: #323f4b;
+    }
+    body.dark .tip-box {
+      background: #162333;
+      border-left-color: #3b82f6;
+      color: #d9e2ec;
+    }
+    body.dark .lektura-box {
+      background: #2b1615;
+      border-color: #c93b2b;
+    }
+    body.dark .lektura-title {
+      color: #ff8b7b;
+    }
+    body.dark .lektura-note {
+      color: #f5c2bb;
+    }
+    body.dark .know-btn {
+      border-color: #52606d;
+    }
   }
 
 </style>
@@ -289,6 +341,7 @@
 <div class="mobile-topbar">
   <a class="nav-btn" href="../index.html">← Spis notatek</a>
   <div style="display:flex;gap:6px;align-items:center;">
+    <button type="button" class="nav-btn" id="themeToggle" title="Tryb ciemny/jasny">🌙</button>
     <button type="button" class="nav-btn nav-btn-filter" id="filterToggle">👁️ Wszystko</button>
     <a class="nav-btn nav-btn-pdf" href="../Podzielone%20notatki/01_Pojecia_i_terminy.pdf" target="_blank">📄 PDF</a>
   </div>
@@ -451,6 +504,18 @@
     const on = document.body.classList.toggle('only-unknown');
     localStorage.setItem('matura_filter_only_unknown', on ? '1' : '0');
     updateFilterUI();
+  });
+
+  const themeBtn = document.getElementById('themeToggle');
+  if (localStorage.getItem('matura_dark') === '1') {
+    document.body.classList.add('dark');
+    themeBtn.textContent = '☀️';
+  }
+  themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    localStorage.setItem('matura_dark', isDark ? '1' : '0');
+    themeBtn.textContent = isDark ? '☀️' : '🌙';
   });
 })();
 </script>
