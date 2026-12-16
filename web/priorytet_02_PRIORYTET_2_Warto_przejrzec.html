@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIORYTET 2 — Warto przejrzeć</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #1e242b;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-header {
+    border-bottom: 3px solid #9A5B13;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .doc-badge {
+    display: inline-block;
+    background: #9A5B13;
+    color: #ffffff;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20pt;
+    color: #11161c;
+    margin: 2px 0 4px 0;
+    line-height: 1.15;
+  }
+  .doc-subtitle {
+    font-size: 9.5pt;
+    color: #52606d;
+    margin: 0;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13pt;
+    color: #9A5B13;
+    border-left: 4px solid #9A5B13;
+    padding-left: 8px;
+    margin: 16px 0 8px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #1f2933;
+    margin: 10px 0 4px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 6px 0;
+  }
+  ul, ol {
+    margin: 3px 0 8px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  .lektura-box {
+    background: #fff4ec;
+    border: 2px solid #c93b2b;
+    border-left: 7px solid #c93b2b;
+    border-radius: 4px;
+    padding: 8px 11px;
+    margin: 10px 0 8px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .lektura-title {
+    font-weight: 800;
+    color: #a61e14;
+    font-size: 10.2pt;
+    margin-bottom: 2px;
+  }
+  .lektura-note {
+    font-size: 8.8pt;
+    color: #5c2b26;
+    margin: 0;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #d9e2ec;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 7px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tip-box {
+    background: #eef6ff;
+    border-left: 4px solid #1d5c8a;
+    padding: 7px 10px;
+    margin: 8px 0;
+    font-size: 9.3pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9.2pt;
+  }
+  th {
+    background: #9A5B13;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 700;
+  }
+  td {
+    border: 1px solid #d9e2ec;
+    padding: 5px 8px;
+    vertical-align: top;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .era-tag {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+  .tag-antyk { background: #9A5B13; }
+  .tag-sredniowiecze { background: #2E3A7A; }
+  .tag-renesans { background: #1E6B52; }
+  .tag-barok { background: #7A1F4B; }
+  .tag-oswiecenie { background: #1D5C8A; }
+  .era-section-header {
+    margin-top: 16px;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 12pt;
+    font-weight: 700;
+    border-radius: 4px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .bg-antyk { background: #9A5B13; }
+  .bg-sredniowiecze { background: #2E3A7A; }
+  .bg-renesans { background: #1E6B52; }
+  .bg-barok { background: #7A1F4B; }
+  .bg-oswiecenie { background: #1D5C8A; }
+  .bg-romantyzm { background: #5B2C6F; }
+  .bg-pozytywizm { background: #6E5A1E; }
+  .bg-mloda_polska { background: #115E59; }
+  .bg-dwudziestolecie { background: #9A3412; }
+  .bg-wspolczesnosc { background: #334155; }
+  .checkbox {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #2C3E50;
+  }
+  strong {
+    color: #102a43;
+  }
+
+  @media screen {
+    body {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 14px 36px 14px;
+      font-size: 16px;
+      line-height: 1.55;
+      background: #ffffff;
+    }
+    .mobile-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d9e2ec;
+      padding: 10px 0;
+      margin: 0 -14px 16px -14px;
+      padding-left: 14px;
+      padding-right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd2d9;
+      color: #1f2933;
+      background: #f8fafc;
+    }
+    .nav-btn-pdf {
+      background: #1d5c8a;
+      color: #ffffff;
+      border-color: #1d5c8a;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 8px 0 12px 0;
+    }
+    .table-wrap table {
+      margin: 0;
+      min-width: 480px;
+    }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; }
+    .know-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      margin-right: 7px;
+      border-radius: 4px;
+      border: 1px solid #cbd2d9;
+      background: transparent;
+      color: transparent;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.35;
+      vertical-align: middle;
+      padding: 0;
+      flex-shrink: 0;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .know-btn:hover { opacity: 0.75; }
+    .is-known > .know-btn,
+    tr.is-known td:first-child .know-btn {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+      opacity: 0.85;
+    }
+    .is-known {
+      opacity: 0.45;
+    }
+    body.only-unknown .is-known {
+      display: none !important;
+    }
+    .nav-btn-filter.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    body.dark {
+      background: #11161c;
+      color: #e6edf3;
+    }
+    body.dark .mobile-topbar {
+      background: rgba(22, 29, 38, 0.96);
+      border-bottom-color: #323f4b;
+    }
+    body.dark .nav-btn {
+      background: #1b222c;
+      color: #e6edf3;
+      border-color: #323f4b;
+    }
+    body.dark .nav-btn-pdf {
+      background: #1d5c8a;
+      color: #ffffff;
+      border-color: #1d5c8a;
+    }
+    body.dark h1, body.dark h3, body.dark strong {
+      color: #f0f4f8;
+    }
+    body.dark .doc-subtitle {
+      color: #9fb3c8;
+    }
+    body.dark td {
+      border-color: #323f4b;
+    }
+    body.dark tr:nth-child(even) td {
+      background: #161d26;
+    }
+    body.dark .card {
+      background: #1b222c;
+      border-color: #323f4b;
+    }
+    body.dark .tip-box {
+      background: #162333;
+      border-left-color: #3b82f6;
+      color: #d9e2ec;
+    }
+    body.dark .lektura-box {
+      background: #2b1615;
+      border-color: #c93b2b;
+    }
+    body.dark .lektura-title {
+      color: #ff8b7b;
+    }
+    body.dark .lektura-note {
+      color: #f5c2bb;
+    }
+    body.dark .know-btn {
+      border-color: #52606d;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <a class="nav-btn" href="../index.html">← Spis notatek</a>
+  <div style="display:flex;gap:6px;align-items:center;">
+    <button type="button" class="nav-btn" id="themeToggle" title="Tryb ciemny/jasny">🌙</button>
+    <button type="button" class="nav-btn nav-btn-filter" id="filterToggle">👁️ Wszystko</button>
+    <a class="nav-btn nav-btn-pdf" href="../Priorytety%20maturalne/02_PRIORYTET_2_Warto_przejrzec.pdf" target="_blank">📄 PDF</a>
+  </div>
+</div>
+
+  <div class="doc-header">
+    <div class="doc-badge">Matura z języka polskiego — Poziom podstawowy</div>
+    <h1>PRIORYTET 2 — Warto przejrzeć</h1>
+    <p class="doc-subtitle">Postawy osobowe i gatunki literackie często pytane na maturze CKE (4–6/8 arkuszy)</p>
+  </div>
+  
+<p class="tip-box"><strong>🟡 PRIORYTET 2 — WARTO PRZEJRZEĆ (4–6/8 arkuszy CKE):</strong> Postawy osobowe i gatunki literackie, które często pojawiają się w zadaniach porównawczych i przy interpretacji tekstów.</p>
+
+<h2>1. Kluczowe postawy i wzorce osobowe</h2>
+<ul>
+  <li><strong>Bohater tragiczny (Antygona, Kreon):</strong> jednostka szlachetna, uwikłana w konflikt równorzędnych racji, skazana na klęskę przez fatum.</li>
+  <li><strong>Stoik:</strong> człowiek zachowujący spokój ducha i godność zarówno w szczęściu, jak i w nieszczęściu.</li>
+  <li><strong>Epikurejczyk:</strong> człowiek szukający szczęścia w umiarze, przyjaźni i spokoju (<em>carpe diem</em>).</li>
+  <li><strong>Hiob:</strong> postawa niezachwianej wiary i pokory mimo niezawinionego cierpienia.</li>
+  <li><strong>Asceta (św. Aleksy):</strong> wyrzeka się majątku, rodziny i wygód dla całkowitego oddania się Bogu.</li>
+  <li><strong>Idealny rycerz — etos rycerski (Roland):</strong> wierny Bogu, królowi i ojczyźnie, odważny, honorowy, umierający zgodnie z <em>ars bene moriendi</em>.</li>
+  <li><strong>Franciszkanin (św. Franciszek):</strong> radosny, pokorny, kochający ludzi i całą przyrodę.</li>
+  <li><strong>Homo faber / Poeta doctus (Renesans):</strong> człowiek dumny ze swojego rozumu i pracy / poeta uczony świadomy nieśmiertelności swoich dzieł.</li>
+  <li><strong>Ziemianin / Człowiek poczciwy (Mikołaj Rej):</strong> szlachcic żyjący spokojnie na wsi, zgodnie z naturą i Bogiem.</li>
+  <li><strong>Makiawelista (Machiavelli):</strong> władca skuteczny i bezwzględny, kierujący się interesem państwa ponad moralnością.</li>
+  <li><strong>Sarmata (Pasek):</strong> przywiązany do tradycji i odważny, ale często ksenofobiczny, megalomański i kłótliwy.</li>
+  <li><strong>Bohater romantyczny (Konrad, Kordian, Wallenrod):</strong> indywidualista cierpiący za naród, buntujący się przeciw Bogu lub tyranii.</li>
+  <li><strong>Stanisław Wokulski (<em>Lalka</em>):</strong> rozdarcie między pozytywistycznym pragmatyzmem a romantycznym idealizmem i niszczącą miłością.</li>
+  <li><strong>Dekadent (Tetmajer):</strong> człowiek zmęczony życiem, przekonany o bezsensie istnienia i schyłku kultury.</li>
+  <li><strong>Człowiek zlagrowany (Borowski) vs Ocalający godność (Herling-Grudziński, dr Rieux, Pan Cogito):</strong> przetrwanie kosztem moralności kontra wierność wartościom mimo zła.</li>
+</ul>
+
+<h2>2. Kluczowe gatunki literackie i ich wyznaczniki</h2>
+<ul>
+  <li><strong>Epos / Epopeja (<em>Iliada</em>, <em>Pan Tadeusz</em>):</strong> długi utwór epicki wierszem, wszechwiedzący narrator, inwokacja, patos, porównania homeryckie, przełomowe tło historyczne.</li>
+  <li><strong>Tragedia antyczna (<em>Antygona</em>):</strong> zasada trzech jedności (czas, miejsce, akcja), <em>decorum</em>, chór, brak scen drastycznych na scenie, nieuchronna klęska bohatera.</li>
+  <li><strong>Dramat elżbietański (<em>Makbet</em>):</strong> łamie zasadę trzech jedności i <em>decorum</em>, wprowadza zjawy/czarownice, sceny drastyczne i wolną wolę zamiast fatum.</li>
+  <li><strong>Dramat romantyczny (<em>Dziady cz. III</em>, <em>Kordian</em>):</strong> kompozycja otwarta, fragmentaryczność, synkretyzm rodzajowy, świat realny obok fantastycznego.</li>
+  <li><strong>Dramat symboliczny (<em>Wesele</em>):</strong> łączy realizm (akt I) z wizyjnością i wieloznacznymi symbolami (akt II i III).</li>
+  <li><strong>Dramat groteskowy / Teatr absurdu (<em>Tango</em>):</strong> ukazuje kryzys wartości przez absurd, deformację i karykaturę.</li>
+  <li><strong>Bajka (Krasicki):</strong> krótka opowieść dydaktyczna (często o zwierzętach — alegoria) zakończona wyraźnym morałem.</li>
+  <li><strong>Satyra (Krasicki):</strong> gatunek synkretyczny ośmieszający wady ludzkie i społeczne w celu poprawy obyczajów.</li>
+  <li><strong>Tren (Kochanowski):</strong> utwór żałobny (antyczne epicedium), u Kochanowskiego rozbudowany w cały cykl o kryzysie światopoglądowym.</li>
+  <li><strong>Sonet (Petrarka, Sęp-Szarzyński, Morsztyn, Mickiewicz):</strong> 14 wersów (2 strofy 4-wersowe opisowe + 2 strofy 3-wersowe refleksyjne).</li>
+  <li><strong>Ballada (<em>Romantyczność</em>):</strong> gatunek synkretyczny łączący epikę, lirykę i dramat; ludowość i fantastyka.</li>
+  <li><strong>Powieść realistyczna (<em>Lalka</em>):</strong> wielowątkowa, obiektywny narrator, wierny obraz społeczeństwa i psychologii postaci.</li>
+  <li><strong>Reportaż literacki (Krall, Kapuściński):</strong> relacja z prawdziwych wydarzeń napisana językiem literackim.</li>
+  <li><strong>Powieść-parabola (<em>Dżuma</em>) / Antyutopia (<em>Rok 1984</em>):</strong> fabuła o sensie uniwersalnym / ponura wizja państwa totalitarnego.</li>
+</ul>
+
+
+<script>
+(function() {
+  const pageKey = 'priorytet_02_PRIORYTET_2_Warto_przejrzec';
+  const isChecklist = false;
+  const filterBtn = document.getElementById('filterToggle');
+  let items = [];
+
+  function updateFilterUI() {
+    const onlyUnknown = document.body.classList.contains('only-unknown');
+    const left = items.filter(el => !el.classList.contains('is-known')).length;
+    if (onlyUnknown) {
+      filterBtn.classList.add('active');
+      filterBtn.textContent = '🎯 Do nauki (' + left + ')';
+    } else {
+      filterBtn.classList.remove('active');
+      filterBtn.textContent = '👁️ Wszystko';
+    }
+  }
+
+  if (isChecklist) {
+    document.querySelectorAll('.lektura-cb').forEach(cb => {
+      const row = cb.closest('tr');
+      const key = 'matura_' + cb.dataset.id;
+      const checked = localStorage.getItem(key) === '1';
+      cb.checked = checked;
+      if (row) {
+        row.classList.toggle('is-known', checked);
+        items.push(row);
+      }
+      cb.addEventListener('change', () => {
+        localStorage.setItem(key, cb.checked ? '1' : '0');
+        if (row) row.classList.toggle('is-known', cb.checked);
+        updateFilterUI();
+      });
+    });
+  } else {
+    let idx = 0;
+    document.querySelectorAll('li').forEach(li => {
+      if (li.querySelector('ul, ol')) return;
+      idx++;
+      const key = 'matura_know_' + pageKey + '_' + idx;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'know-btn';
+      btn.title = 'Oznacz jako opanowane';
+      btn.textContent = '✓';
+      li.insertBefore(btn, li.firstChild);
+      if (localStorage.getItem(key) === '1') li.classList.add('is-known');
+      items.push(li);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const known = li.classList.toggle('is-known');
+        localStorage.setItem(key, known ? '1' : '0');
+        updateFilterUI();
+      });
+    });
+    document.querySelectorAll('p').forEach(p => {
+      if (p.classList.contains('doc-subtitle') || p.classList.contains('lektura-note') || p.classList.contains('tip-box')) return;
+      idx++;
+      const key = 'matura_know_' + pageKey + '_' + idx;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'know-btn';
+      btn.title = 'Oznacz jako opanowane';
+      btn.textContent = '✓';
+      p.insertBefore(btn, p.firstChild);
+      if (localStorage.getItem(key) === '1') p.classList.add('is-known');
+      items.push(p);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const known = p.classList.toggle('is-known');
+        localStorage.setItem(key, known ? '1' : '0');
+        updateFilterUI();
+      });
+    });
+    document.querySelectorAll('table tr').forEach(tr => {
+      const firstTd = tr.querySelector('td');
+      if (!firstTd || firstTd.hasAttribute('colspan')) return;
+      idx++;
+      const key = 'matura_know_' + pageKey + '_' + idx;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'know-btn';
+      btn.title = 'Oznacz jako opanowane';
+      btn.textContent = '✓';
+      firstTd.insertBefore(btn, firstTd.firstChild);
+      if (localStorage.getItem(key) === '1') tr.classList.add('is-known');
+      items.push(tr);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const known = tr.classList.toggle('is-known');
+        localStorage.setItem(key, known ? '1' : '0');
+        updateFilterUI();
+      });
+    });
+  }
+
+  if (localStorage.getItem('matura_filter_only_unknown') === '1') {
+    document.body.classList.add('only-unknown');
+  }
+  updateFilterUI();
+  filterBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('only-unknown');
+    localStorage.setItem('matura_filter_only_unknown', on ? '1' : '0');
+    updateFilterUI();
+  });
+
+  const themeBtn = document.getElementById('themeToggle');
+  if (localStorage.getItem('matura_dark') === '1') {
+    document.body.classList.add('dark');
+    themeBtn.textContent = '☀️';
+  }
+  themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    localStorage.setItem('matura_dark', isDark ? '1' : '0');
+    themeBtn.textContent = isDark ? '☀️' : '🌙';
+  });
+})();
+</script>
+</body>
+</html>

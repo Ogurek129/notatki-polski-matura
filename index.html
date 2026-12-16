@@ -159,9 +159,33 @@
   <input type="search" id="searchInput" class="search-box" placeholder="🔍 Szukaj epoki, tematu lub pojęcia...">
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="all">Wszystkie (22)</button>
+    <button class="tab-btn active" data-tab="all">Wszystkie (24)</button>
+    <button class="tab-btn" data-tab="priorytety">🔥 Priorytety (2)</button>
     <button class="tab-btn" data-tab="pelne">Epoki (10)</button>
     <button class="tab-btn" data-tab="podzielone">Podzielone (12)</button>
+  </div>
+
+  <div id="sec-priorytety">
+    <div class="section-title" style="color:#b91c1c;">🔥 Priorytety maturalne (Schemat CKE 2022–2026)</div>
+    
+    <div class="card-item" data-title="🔴 priorytet 1 — pewniaki cke (8/8–9/9 arkuszy) język w użyciu, środki stylistyczne, kontrast epok, motywy biblijno-mitologiczne, pojęcia" style="border-left: 5px solid #b91c1c;">
+      <div class="card-era" style="color: #b91c1c;">SCHEMAT MATURALNY CKE (2022–2026)</div>
+      <h3>🔴 PRIORYTET 1 — Pewniaki CKE (8/8–9/9 arkuszy)</h3>
+      <p>Język w użyciu, środki stylistyczne, kontrast epok, motywy biblijno-mitologiczne, pojęcia</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#b91c1c;" href="web/priorytet_01_PRIORYTET_1_Pewniaki_CKE.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Priorytety%20maturalne/01_PRIORYTET_1_Pewniaki_CKE.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="🟡 priorytet 2 — warto przejrzeć (4–6/8 arkuszy) kluczowe postawy osobowe i wyznaczniki gatunków literackich" style="border-left: 5px solid #b45309;">
+      <div class="card-era" style="color: #b45309;">SCHEMAT MATURALNY CKE (2022–2026)</div>
+      <h3>🟡 PRIORYTET 2 — Warto przejrzeć (4–6/8 arkuszy)</h3>
+      <p>Kluczowe postawy osobowe i wyznaczniki gatunków literackich</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#b45309;" href="web/priorytet_02_PRIORYTET_2_Warto_przejrzec.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Priorytety%20maturalne/02_PRIORYTET_2_Warto_przejrzec.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
   </div>
 
   <div id="sec-pelne">
@@ -389,6 +413,7 @@
   });
 
   const tabs = document.querySelectorAll('.tab-btn');
+  const secPrio = document.getElementById('sec-priorytety');
   const secPelne = document.getElementById('sec-pelne');
   const secPodzielone = document.getElementById('sec-podzielone');
   tabs.forEach(btn => {
@@ -396,8 +421,9 @@
       tabs.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const t = btn.dataset.tab;
-      secPelne.classList.toggle('hidden', t === 'podzielone');
-      secPodzielone.classList.toggle('hidden', t === 'pelne');
+      secPrio.classList.toggle('hidden', t !== 'all' && t !== 'priorytety');
+      secPelne.classList.toggle('hidden', t !== 'all' && t !== 'pelne');
+      secPodzielone.classList.toggle('hidden', t !== 'all' && t !== 'podzielone');
     });
   });
 
