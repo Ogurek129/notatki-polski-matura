@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Średniowiecze</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #1e242b;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-header {
+    border-bottom: 3px solid #2E3A7A;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .doc-badge {
+    display: inline-block;
+    background: #2E3A7A;
+    color: #ffffff;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20pt;
+    color: #11161c;
+    margin: 2px 0 4px 0;
+    line-height: 1.15;
+  }
+  .doc-subtitle {
+    font-size: 9.5pt;
+    color: #52606d;
+    margin: 0;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13pt;
+    color: #2E3A7A;
+    border-left: 4px solid #2E3A7A;
+    padding-left: 8px;
+    margin: 16px 0 8px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #1f2933;
+    margin: 10px 0 4px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 6px 0;
+  }
+  ul, ol {
+    margin: 3px 0 8px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  .lektura-box {
+    background: #fff4ec;
+    border: 2px solid #c93b2b;
+    border-left: 7px solid #c93b2b;
+    border-radius: 4px;
+    padding: 8px 11px;
+    margin: 10px 0 8px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .lektura-title {
+    font-weight: 800;
+    color: #a61e14;
+    font-size: 10.2pt;
+    margin-bottom: 2px;
+  }
+  .lektura-note {
+    font-size: 8.8pt;
+    color: #5c2b26;
+    margin: 0;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #d9e2ec;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 7px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tip-box {
+    background: #eef6ff;
+    border-left: 4px solid #1d5c8a;
+    padding: 7px 10px;
+    margin: 8px 0;
+    font-size: 9.3pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9.2pt;
+  }
+  th {
+    background: #2E3A7A;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 700;
+  }
+  td {
+    border: 1px solid #d9e2ec;
+    padding: 5px 8px;
+    vertical-align: top;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .era-tag {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+  .tag-antyk { background: #9A5B13; }
+  .tag-sredniowiecze { background: #2E3A7A; }
+  .tag-renesans { background: #1E6B52; }
+  .tag-barok { background: #7A1F4B; }
+  .tag-oswiecenie { background: #1D5C8A; }
+  .era-section-header {
+    margin-top: 16px;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 12pt;
+    font-weight: 700;
+    border-radius: 4px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .bg-antyk { background: #9A5B13; }
+  .bg-sredniowiecze { background: #2E3A7A; }
+  .bg-renesans { background: #1E6B52; }
+  .bg-barok { background: #7A1F4B; }
+  .bg-oswiecenie { background: #1D5C8A; }
+  .checkbox {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #2C3E50;
+  }
+  strong {
+    color: #102a43;
+  }
+
+  @media screen {
+    body {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 14px 36px 14px;
+      font-size: 16px;
+      line-height: 1.55;
+      background: #ffffff;
+    }
+    .mobile-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d9e2ec;
+      padding: 10px 0;
+      margin: 0 -14px 16px -14px;
+      padding-left: 14px;
+      padding-right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd2d9;
+      color: #1f2933;
+      background: #f8fafc;
+    }
+    .nav-btn-pdf {
+      background: #1d5c8a;
+      color: #ffffff;
+      border-color: #1d5c8a;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 8px 0 12px 0;
+    }
+    .table-wrap table {
+      margin: 0;
+      min-width: 480px;
+    }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <a class="nav-btn" href="../index.html">← Spis notatek</a>
+  <a class="nav-btn nav-btn-pdf" href="../Pe%C5%82ne%20notatki/02_Sredniowiecze.pdf" target="_blank">📄 Otwórz PDF</a>
+</div>
+
+  <div class="doc-header">
+    <div class="doc-badge">Matura z języka polskiego — Poziom podstawowy</div>
+    <h1>Średniowiecze</h1>
+    <p class="doc-subtitle">Kompletna notatka maturalna — poziom podstawowy (100% wymagań GWO)</p>
+  </div>
+  
+<h2>1. Ramy czasowe i tło historyczne</h2>
+<ul>
+  <li><strong>Ramy czasowe:</strong> w Europie od <strong>476 r.</strong> (upadek cesarstwa zachodniorzymskiego) do <strong>XV w.</strong> (1453 — upadek Konstantynopola, 1492 — odkrycie Ameryki, ok. 1450 — wynalezienie druku). W Polsce: od <strong>966 r.</strong> (chrzest Polski) do końca XV w.</li>
+  <li><strong>Tło historyczne i społeczne:</strong> wędrówki ludów, wojny, wyprawy krzyżowe (krucjaty), epidemie (zarazy — „czarna śmierć”), rozwój <strong>feudalizmu</strong> (hierarchia: senior–wasal), powstanie pierwszych uniwersytetów (w tym <strong>Akademia Krakowska w 1364 r.</strong>).</li>
+  <li><strong>Teocentryzm:</strong> Bóg w centrum wszystkiego — cały świat, nauka, sztuka i życie człowieka są podporządkowane Bogu i zbawieniu.</li>
+  <li><strong>Uniwersalizm średniowieczny:</strong> jedność kultury europejskiej oparta na chrześcijaństwie, wspólnym języku (łacinie), podobnych wzorcach sztuki i literatury.</li>
+</ul>
+
+<h2>2. Filozofia średniowieczna</h2>
+<ul>
+  <li><strong>Św. Augustyn (augustynizm):</strong> <strong>dualizm</strong> (podział na duszę — dobrą i ciało — grzeszne), <strong>ideał ascezy</strong> (umartwianie ciała dla zbawienia duszy), <strong>teoria iluminacji</strong> (prawdziwe poznanie daje tylko Bóg przez oświecenie).</li>
+  <li><strong>Św. Tomasz z Akwinu (tomizm):</strong> <strong>scholastyka</strong> (metoda łączenia wiary z rozumem); wiara i rozum nie są sprzeczne — rozum pomaga poznawać prawdy wiary; hierarchia bytów („drabina bytów”).</li>
+  <li><strong>Św. Franciszek z Asyżu (franciszkanizm):</strong> radosna, pełna miłości religijność; braterstwo ze wszystkimi stworzeniami i przyrodą; pochwała ubóstwa i prostoty (przeciwieństwo surowego augustynizmu).</li>
+</ul>
+
+<h2>3. Historiografia, sztuka i gatunki literackie</h2>
+<ul>
+  <li><strong>Historiografia:</strong> <em>Kronika polska</em> <strong>Galla Anonima</strong> — aspekt <strong>parenetyczny</strong> (dydaktyczny): ukazanie wzorca idealnego władcy (Bolesława Chrobrego, Krzywoustego).</li>
+  <li><strong>Sztuka średniowieczna:</strong> cel: pouczać i nakłaniać do wiary (<strong><em>Biblia pauperum</em></strong> — „Biblia ubogich”, czyli nauczanie niepiśmiennych przez obrazy, witraże, rzeźby); <strong>anonimowość</strong> twórców (tworzono na chwałę Boga, nie własną); sakralny charakter; rozróżnianie symboli i alegorii.</li>
+  <li><strong>Architektura:</strong>
+    <ul>
+      <li><strong>Styl romański (XI–XIII w.):</strong> grube mury, małe okna, półkoliste łuki, masywne budowle o charakterze obronnym.</li>
+      <li><strong>Styl gotycki (XIII–XV w.):</strong> strzelistość (ku niebu), ostrołuki, wysokie okna z witrażami, przypory, katedry jako symbol potęgi Boga.</li>
+    </ul>
+  </li>
+  <li><strong>Popularne gatunki:</strong> Epika: kronika, kazanie, <strong>hagiografia</strong> (żywoty świętych), legenda, epika rycerska (<strong><em>chanson de geste</em></strong> — pieśń o czynach), apokryf. Liryka: pieśń, <strong>lament (plankt)</strong>.</li>
+</ul>
+
+<h2>4. Wizerunki Maryi i „Bogurodzica”</h2>
+<ul>
+  <li><strong>Trzy wizerunki Maryi:</strong>
+    <ol>
+      <li><strong>Bogarodzica Pośredniczka</strong> — motyw ikonograficzny <strong><em>deesis</em></strong> (Chrystus na tronie, po bokach Maryja i Jan Chrzciciel wstawiający się za ludźmi).</li>
+      <li><strong>Cierpiąca pod krzyżem matka</strong> — motyw <strong><em>Stabat Mater Dolorosa</em></strong>.</li>
+      <li><strong>Pieta</strong> — przedstawienie Maryi trzymającej na kolanach ciało zdjętego z krzyża Jezusa.</li>
+    </ol>
+  </li>
+  <li><strong>„Bogurodzica”:</strong> najstarszy polski tekst poetycki i pierwszy hymn narodowy (<strong><em>carmen patrium</em></strong> — pieśń ojczysta śpiewana m.in. pod Grunwaldem).
+    <ul>
+      <li><strong>Budowa i styl:</strong> modlitewny charakter, motyw <em>deesis</em>, apostrofa + prośba + refren („Kyrie eleison”), paralelizmy składniowe, rymy zewnętrzne i wewnętrzne, wiersz zdaniowy, tendencja do równozgłoskowości.</li>
+      <li><strong>Archaizmy:</strong> leksykalne (np. <em>dziela</em> — dla), fonetyczne (<em>Bogurodzica</em>), fleksyjne (<em>bożycze</em>), składniowe.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>5. Lektury obowiązkowe — analiza (bez streszczeń)</h2>
+
+
+<div class="lektura-box">
+  <div class="lektura-title">⚠️ LEKTURA DO PRZECZYTANIA: Lament świętokrzyski / Żale Matki Boskiej pod krzyżem (fragmenty) — Autor anonimowy (Lektura obowiązkowa)</div>
+  <p class="lektura-note">W notatce celowo pominięto streszczenie fabuły. Przeczytaj utwór samodzielnie, a poniżej znajdziesz wyłącznie zagadnienia wymagane na maturze.</p>
+</div>
+
+<ul>
+  <li><strong>Gatunek:</strong> <strong>plankt</strong> (lament) — pieśń żałobna; ma charakter <strong>apokryficzny</strong> (ukazuje ludzkie emocje Maryi, których nie ma wprost w Ewangeliach).</li>
+  <li><strong>Motyw:</strong> <em>Stabat Mater Dolorosa</em> — matka cierpiąca pod krzyżem.</li>
+  <li><strong>Apostrofy (do kogo zwraca się Maryja?):</strong> do ludzi („Posłuchajcie, bracia miła”), do Syna (Jezusa), do Archanioła Gabriela (wyrzut za zwiastowanie), do innych matek (prośba o modlitwę).</li>
+</ul>
+
+
+<div class="lektura-box">
+  <div class="lektura-title">⚠️ LEKTURA DO PRZECZYTANIA: Rozmowa Mistrza Polikarpa ze Śmiercią (fragmenty) — Autor anonimowy (Lektura obowiązkowa)</div>
+  <p class="lektura-note">W notatce celowo pominięto streszczenie fabuły. Przeczytaj utwór samodzielnie, a poniżej znajdziesz wyłącznie zagadnienia wymagane na maturze.</p>
+</div>
+
+<ul>
+  <li><strong>Forma i cel:</strong> dialog (Mistrz — uczony pyta, Śmierć odpowiada); utwór anonimowy, pisany ku przestrodze moralnej (aby ludzie żyli bogobojnie i unikali grzechów).</li>
+  <li><strong>Obraz Śmierci i groteska:</strong> Śmierć przedstawiona jako rozkładający się, przerażający, a zarazem komiczny kościotrup z kosą — połączenie strachu i śmieszności to <strong>groteska</strong>.</li>
+  <li><strong>Przesłanie:</strong> równość wszystkich ludzi wobec śmierci (król, chłop, ksiądz — wszyscy umrą); motyw <strong><em>danse macabre</em></strong> (taniec śmierci).</li>
+</ul>
+
+
+<div class="lektura-box">
+  <div class="lektura-title">⚠️ LEKTURA DO PRZECZYTANIA: Pieśń o Rolandzie (fragmenty) — Autor anonimowy (Lektura obowiązkowa)</div>
+  <p class="lektura-note">W notatce celowo pominięto streszczenie fabuły. Przeczytaj utwór samodzielnie, a poniżej znajdziesz wyłącznie zagadnienia wymagane na maturze.</p>
+</div>
+
+<ul>
+  <li><strong>Gatunek:</strong> <strong><em>chanson de geste</em></strong> (starofrancuska pieśń o czynach), przykład <strong>literatury parenetycznej</strong> (ukazującej wzorzec osobowy).</li>
+  <li><strong>Kontekst historyczny:</strong> wyprawa cesarza Karola Wielkiego do Hiszpanii w 778 r. przeciwko Saracenom (w utworze wyolbrzymiona jako wielka wojna chrześcijan z poganami).</li>
+  <li><strong>Etos rycerski:</strong> odwaga, honor, wierność Bogu, królowi i ojczyźnie, duma, pogarda dla tchórzostwa.</li>
+  <li><strong><em>Ars bene moriendi</em> (sztuka dobrego umierania):</strong> scena śmierci Rolanda jako wzorzec — rycerz zwraca się twarzą ku wrogowi, bije się w piersi, oddaje rękawicę Bogu, a jego duszę zabierają aniołowie.</li>
+</ul>
+
+<h2>6. Śmierć w średniowieczu i „Legenda o św. Aleksym”</h2>
+<ul>
+  <li><strong>Popularność tematu śmierci:</strong> wynikała z wojen, zaraz, krótkiego życia i wiary w Sąd Ostateczny (<em>memento mori</em> — pamiętaj o śmierci).</li>
+  <li><strong><em>Legenda o św. Aleksym</em>:</strong> przykład <strong>hagiografii</strong> i literatury parenetycznej; ukazuje <strong>ideał ascety</strong> (człowieka wyrzekającego się majątku, rodziny i wygód dla całkowitego oddania się Bogu).</li>
+</ul>
+
+<h2>7. Kluczowe pojęcia</h2>
+<ul>
+  <li><strong>Teocentryzm:</strong> Bóg jako centrum wszechświata i ludzkiego życia.</li>
+  <li><strong>Asceza:</strong> dobrowolne wyrzeczenie się przyjemności i umartwianie ciała dla osiągnięcia doskonałości duchowej.</li>
+  <li><strong>Etos rycerski:</strong> zbiór wartości i zasad postępowania idealnego rycerza (honor, odwaga, wierność).</li>
+  <li><strong>Ars moriendi:</strong> sztuka dobrego umierania (przygotowanie duszy na śmierć).</li>
+  <li><strong>Groteska:</strong> kategoria estetyczna łącząca sprzeczności (np. tragizm i komizm, strach i śmieszność).</li>
+  <li><strong>Pieta:</strong> wizerunek Maryi trzymającej na kolanach martwego Jezusa.</li>
+  <li><strong>Literatura parenetyczna:</strong> literatura dydaktyczna tworząca wzorce osobowe (rycerza, ascety, władcy).</li>
+  <li><strong>Trawestacja:</strong> żartobliwa lub poważna przeróbka znanego utworu z zachowaniem jego podstawowej struktury.</li>
+</ul>
+
+</body>
+</html>

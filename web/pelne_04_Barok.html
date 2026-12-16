@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barok</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #1e242b;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-header {
+    border-bottom: 3px solid #7A1F4B;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .doc-badge {
+    display: inline-block;
+    background: #7A1F4B;
+    color: #ffffff;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20pt;
+    color: #11161c;
+    margin: 2px 0 4px 0;
+    line-height: 1.15;
+  }
+  .doc-subtitle {
+    font-size: 9.5pt;
+    color: #52606d;
+    margin: 0;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13pt;
+    color: #7A1F4B;
+    border-left: 4px solid #7A1F4B;
+    padding-left: 8px;
+    margin: 16px 0 8px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #1f2933;
+    margin: 10px 0 4px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 6px 0;
+  }
+  ul, ol {
+    margin: 3px 0 8px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  .lektura-box {
+    background: #fff4ec;
+    border: 2px solid #c93b2b;
+    border-left: 7px solid #c93b2b;
+    border-radius: 4px;
+    padding: 8px 11px;
+    margin: 10px 0 8px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .lektura-title {
+    font-weight: 800;
+    color: #a61e14;
+    font-size: 10.2pt;
+    margin-bottom: 2px;
+  }
+  .lektura-note {
+    font-size: 8.8pt;
+    color: #5c2b26;
+    margin: 0;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #d9e2ec;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 7px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tip-box {
+    background: #eef6ff;
+    border-left: 4px solid #1d5c8a;
+    padding: 7px 10px;
+    margin: 8px 0;
+    font-size: 9.3pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9.2pt;
+  }
+  th {
+    background: #7A1F4B;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 700;
+  }
+  td {
+    border: 1px solid #d9e2ec;
+    padding: 5px 8px;
+    vertical-align: top;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .era-tag {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+  .tag-antyk { background: #9A5B13; }
+  .tag-sredniowiecze { background: #2E3A7A; }
+  .tag-renesans { background: #1E6B52; }
+  .tag-barok { background: #7A1F4B; }
+  .tag-oswiecenie { background: #1D5C8A; }
+  .era-section-header {
+    margin-top: 16px;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 12pt;
+    font-weight: 700;
+    border-radius: 4px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .bg-antyk { background: #9A5B13; }
+  .bg-sredniowiecze { background: #2E3A7A; }
+  .bg-renesans { background: #1E6B52; }
+  .bg-barok { background: #7A1F4B; }
+  .bg-oswiecenie { background: #1D5C8A; }
+  .checkbox {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #2C3E50;
+  }
+  strong {
+    color: #102a43;
+  }
+
+  @media screen {
+    body {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 14px 36px 14px;
+      font-size: 16px;
+      line-height: 1.55;
+      background: #ffffff;
+    }
+    .mobile-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d9e2ec;
+      padding: 10px 0;
+      margin: 0 -14px 16px -14px;
+      padding-left: 14px;
+      padding-right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd2d9;
+      color: #1f2933;
+      background: #f8fafc;
+    }
+    .nav-btn-pdf {
+      background: #1d5c8a;
+      color: #ffffff;
+      border-color: #1d5c8a;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 8px 0 12px 0;
+    }
+    .table-wrap table {
+      margin: 0;
+      min-width: 480px;
+    }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <a class="nav-btn" href="../index.html">← Spis notatek</a>
+  <a class="nav-btn nav-btn-pdf" href="../Pe%C5%82ne%20notatki/04_Barok.pdf" target="_blank">📄 Otwórz PDF</a>
+</div>
+
+  <div class="doc-header">
+    <div class="doc-badge">Matura z języka polskiego — Poziom podstawowy</div>
+    <h1>Barok</h1>
+    <p class="doc-subtitle">Kompletna notatka maturalna — poziom podstawowy (100% wymagań GWO)</p>
+  </div>
+  
+<h2>1. Ramy czasowe i czynniki kształtujące epokę</h2>
+<ul>
+  <li><strong>Ramy czasowe:</strong> w Europie koniec XVI w. – połowa XVIII w.; w Polsce: lata <strong>1620–1764</strong> (lub koniec XVI w. – połowa XVIII w.).</li>
+  <li><strong>Czynniki religijne i filozoficzne:</strong> <strong>kontrreformacja</strong> i ustalenia <strong>soboru trydenckiego</strong> (1545–1563); powrót do metafizyki i teocentryzmu; dominująca kategoria <strong><em>vanitas</em></strong> (marność, przemijanie).</li>
+  <li><strong>Czynniki polityczne i społeczne:</strong> w Europie rozwój <strong>monarchii absolutnych</strong>; w Polsce <strong>złota wolność szlachecka</strong> (demokracja szlachecka), okres ciągłych wojen (z Turcją, Szwecją, Rosją), powstanie kozackie (Chmielnickiego), <strong>odsiecz wiedeńska (1683 r.)</strong> pod wodzą Jana III Sobieskiego; rozwój <strong>sarmatyzmu</strong>.</li>
+</ul>
+
+<h2>2. Estetyka, sztuka i filozofia baroku</h2>
+<ul>
+  <li><strong>Estetyka i architektura:</strong> odejście od renesansowego ładu, prostoty i harmonii; <strong>przepych, dekoracyjność, przerost formy, dynamizm, kontrast</strong> (światłocień), porzucenie klasycznych proporcji.</li>
+  <li><strong>Ulubione tematy w sztuce:</strong> przemijanie, kruchość ludzkiego życia, śmierć, sceny biblijne i mistyczne.</li>
+  <li><strong>Malarze baroku:</strong> Peter Paul Rubens, El Greco, Rembrandt, Johannes Vermeer, Caravaggio, Diego Velázquez.</li>
+  <li><strong>Filozofia:</strong>
+    <ul>
+      <li><strong>Kartezjusz (racjonalizm):</strong> poznanie świata za pomocą rozumu; słynne <strong><em>„Cogito, ergo sum”</em></strong> („Myślę, więc jestem”).</li>
+      <li><strong>Blaise Pascal (zakład Pascala):</strong> lepiej wierzyć w Boga niż nie wierzyć — jeśli Bóg istnieje, wierzący zyskuje wieczność; jeśli nie istnieje, nic nie traci.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>3. Ulubione środki i figury stylistyczne poezji barokowej (WAŻNE!)</h2>
+<div class="table-wrap"><table>
+  <tr><th>Środek stylistyczny</th><th>Definicja / na czym polega?</th><th>Funkcja w tekście barokowym</th></tr>
+  <tr><td><strong>Przerzutnia</strong></td><td>Przeniesienie części zdania do kolejnego wersu.</td><td>Dynamizuje wypowiedź, podkreśla niepokój.</td></tr>
+  <tr><td><strong>Inwersja</strong></td><td>Przestawny szyk wyrazów w zdaniu.</td><td>Nadaje podniosłość, rytmizuje, wzorowana na łacinie.</td></tr>
+  <tr><td><strong>Antyteza</strong></td><td>Zestawienie dwóch przeciwstawnych pojęć/myśli.</td><td>Ukazuje wewnętrzne rozdarcie człowieka i kontrasty świata.</td></tr>
+  <tr><td><strong>Oksymoron</strong></td><td>Połączenie wyrazów o sprzecznych znaczeniach (np. „żywy trup”).</td><td>Zaskakuje, oddaje paradoksalność uczuć i bytu.</td></tr>
+  <tr><td><strong>Paradoks</strong></td><td>Twierdzenie pozornie sprzeczne ze zdrowym rozsądkiem, ale głębokie.</td><td>Zmusza do refleksji filozoficznej.</td></tr>
+  <tr><td><strong>Elipsa</strong></td><td>Celowe pominięcie wyrazu w zdaniu.</td><td>Skrótowość, zagęszczenie znaczeń.</td></tr>
+  <tr><td><strong>Kontrast</strong></td><td>Wyraźne przeciwstawienie barw, nastrojów, postaw.</td><td>Buduje napięcie dramatyczne.</td></tr>
+  <tr><td><strong>Hiperbola</strong></td><td>Celowe wyolbrzymienie cechy lub zjawiska.</td><td>Wzmacnia ekspresję i dramatyzm.</td></tr>
+  <tr><td><strong>Wyliczenie</strong></td><td>Nagromadzenie wielu określeń obok siebie.</td><td>Oddaje bogactwo świata lub chaos i przemijanie.</td></tr>
+  <tr><td><strong>Anafora / Epifora</strong></td><td>Powtórzenie słowa na początku (anafora) lub końcu (epifora) wersów.</td><td>Rytmizuje, wzmacnia emocjonalny wydźwięk.</td></tr>
+  <tr><td><strong>Paralelizm</strong></td><td>Podobna budowa sąsiednich zdań (składniowy) lub strof (stroficzny).</td><td>Porządkuje wypowiedź, podkreśla analogię.</td></tr>
+  <tr><td><strong>Synonimy / Antonimy</strong></td><td>Wyrazy bliskoznaczne / przeciwstawne.</td><td>Ukazują bogactwo języka lub kontrasty.</td></tr>
+</table></div>
+
+<h2>4. Poezja metafizyczna i poezja dworska</h2>
+<ul>
+  <li><strong>Poezja metafizyczna — Mikołaj Sęp-Szarzyński:</strong> tematyka religijno-refleksyjna; kategoria <strong><em>vanitas</em></strong>; człowiek jest rozdarty między duszą (dążącą do Boga) a słabym, grzesznym ciałem; toczy nieustanną walkę z Szatanem, światem i własnym ciałem; forma: <strong>sonet</strong>.</li>
+  <li><strong>Poezja dworska — Daniel Naborowski i Jan Andrzej Morsztyn:</strong>
+    <ul>
+      <li><strong>Funkcja:</strong> zabawa intelektualna, popis kunsztu poetyckiego, flirt dworski (miłość jako wyrafinowana gra).</li>
+      <li><strong>Koncept i marinizm:</strong> oparcie wiersza na zaskakującym, wyszukanym pomyśle (koncepcie), np. w sonecie Morsztyna <em>Do trupa</em> (zestawienie zakochanego z trupem).</li>
+      <li><strong>Daniel Naborowski:</strong> obsesja kruchości i przemijania ludzkiego życia (motyw <em>vanitas</em>) łączona z poezją dworską.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>5. Sarmatyzm i „Pamiętniki” Jana Chryzostoma Paska</h2>
+
+<div class="lektura-box">
+  <div class="lektura-title">⚠️ LEKTURA DO PRZECZYTANIA: Pamiętniki (fragmenty) — Jan Chryzostom Pasek (Lektura uzupełniająca / kontekst)</div>
+  <p class="lektura-note">W notatce celowo pominięto streszczenie fabuły. Przeczytaj utwór samodzielnie, a poniżej znajdziesz wyłącznie zagadnienia wymagane na maturze.</p>
+</div>
+
+<ul>
+  <li><strong>Sarmatyzm:</strong> ideologia i styl życia polskiej szlachty przekonanej o swoim pochodzeniu od starożytnych Sarmatów.</li>
+  <li><strong>Obyczajowość i strój:</strong> kontusz, żupan, pas słucki, szabla (karabela), gościnność, religijność na pokaz.</li>
+  <li><strong>Sarmacki mesjanizm:</strong> przekonanie, że Polska jest „przedmurzem chrześcijaństwa” i narodem wybranym przez Boga.</li>
+  <li><strong>Wady i zalety:</strong> <em>Zalety:</em> odwaga, patriotyzm, przywiązanie do tradycji. <em>Wady:</em> <strong>megalomania</strong> (przesadne poczucie wyższości), <strong>ksenofobia</strong> (niechęć do obcych), pijaństwo, warcholstwo, brak tolerancji.</li>
+  <li><strong>Styl Paska i gatunek gawędy:</strong> język pełen <strong>makaronizmów</strong> (wtrąceń łacińskich), <strong>inwersja</strong> (składnia łacińska), potoczność, humor, dygresyjność (cechy gawędy szlacheckiej).</li>
+</ul>
+
+<h2>6. Kluczowe pojęcia</h2>
+<ul>
+  <li><strong>Koncept:</strong> zaskakujący, oryginalny, wyszukany pomysł konstrukcyjny w utworze literackim.</li>
+  <li><strong>Marinizm:</strong> nurt poezji barokowej (od Giambattisty Marina) oparty na koncepcie, wirtuozerii formy i zaskakiwaniu czytelnika.</li>
+  <li><strong>Kontrast:</strong> zestawienie wyraźnie przeciwstawnych elementów.</li>
+  <li><strong>Paradoks:</strong> sformułowanie pozornie sprzeczne, ale kryjące głęboką prawdę.</li>
+</ul>
+
+</body>
+</html>

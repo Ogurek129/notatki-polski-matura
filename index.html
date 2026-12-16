@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notatki z polskiego — Matura (Poziom podstawowy)</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --text: #1e242b;
+    --muted: #52606d;
+    --border: #d9e2ec;
+  }
+  body.dark {
+    --bg: #11161c;
+    --surface: #1b222c;
+    --text: #f0f4f8;
+    --muted: #9fb3c8;
+    --border: #323f4b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0 14px 40px 14px;
+    line-height: 1.45;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  header {
+    padding: 18px 0 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  h1 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin: 0 0 4px 0;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .theme-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .search-box {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: #1d5c8a;
+    color: #ffffff;
+    border-color: #1d5c8a;
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 18px 0 10px 0;
+  }
+  .card-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 14px;
+    margin-bottom: 11px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card-era {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+  }
+  .card-item h3 {
+    margin: 0 0 4px 0;
+    font-size: 17px;
+  }
+  .card-item p {
+    margin: 0 0 11px 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .card-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .btn-primary {
+    color: #ffffff;
+    flex: 1;
+  }
+  .btn-secondary {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>📚 Notatki z polskiego</h1>
+      <p class="subtitle">Matura — poziom podstawowy (100% wymagań GWO, bez streszczeń)</p>
+    </div>
+    <button class="theme-btn" id="themeBtn" title="Tryb ciemny/jasny">🌙</button>
+  </header>
+
+  <input type="search" id="searchInput" class="search-box" placeholder="🔍 Szukaj epoki, tematu lub pojęcia...">
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="all">Wszystkie (15)</button>
+    <button class="tab-btn" data-tab="pelne">Epoki (5)</button>
+    <button class="tab-btn" data-tab="podzielone">Podzielone (10)</button>
+  </div>
+
+  <div id="sec-pelne">
+    <div class="section-title">Pełne notatki (epoki)</div>
+    
+    <div class="card-item" data-title="antyk (starożytność + biblia) 5 stron • ramy, mitologia, filozofia, teatr, horacy, biblia, komunikacja" style="border-left: 5px solid #9A5B13;">
+      <div class="card-era" style="color: #9A5B13;">PEŁNA NOTATKA</div>
+      <h3>Antyk (Starożytność + Biblia)</h3>
+      <p>5 stron • Ramy, mitologia, filozofia, teatr, Horacy, Biblia, komunikacja</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#9A5B13;" href="web/pelne_01_Antyk.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Pe%C5%82ne%20notatki/01_Antyk.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="średniowiecze 3 strony • teocentryzm, filozofia, sztuka, bogurodzica, śmierć, lektury" style="border-left: 5px solid #2E3A7A;">
+      <div class="card-era" style="color: #2E3A7A;">PEŁNA NOTATKA</div>
+      <h3>Średniowiecze</h3>
+      <p>3 strony • Teocentryzm, filozofia, sztuka, Bogurodzica, śmierć, lektury</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#2E3A7A;" href="web/pelne_02_Sredniowiecze.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Pe%C5%82ne%20notatki/02_Sredniowiecze.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="renesans 3 strony • humanizm, reformacja, kochanowski, rej, makbet, skarga" style="border-left: 5px solid #1E6B52;">
+      <div class="card-era" style="color: #1E6B52;">PEŁNA NOTATKA</div>
+      <h3>Renesans</h3>
+      <p>3 strony • Humanizm, reformacja, Kochanowski, Rej, Makbet, Skarga</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#1E6B52;" href="web/pelne_03_Renesans.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Pe%C5%82ne%20notatki/03_Renesans.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="barok 2 strony • kontrreformacja, środki stylistyczne, sęp-szarzyński, morsztyn, sarmatyzm" style="border-left: 5px solid #7A1F4B;">
+      <div class="card-era" style="color: #7A1F4B;">PEŁNA NOTATKA</div>
+      <h3>Barok</h3>
+      <p>2 strony • Kontrreformacja, środki stylistyczne, Sęp-Szarzyński, Morsztyn, sarmatyzm</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#7A1F4B;" href="web/pelne_04_Barok.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Pe%C5%82ne%20notatki/04_Barok.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="oświecenie 2 strony • tło historyczne, filozofia, krasicki, karpiński, skąpiec" style="border-left: 5px solid #1D5C8A;">
+      <div class="card-era" style="color: #1D5C8A;">PEŁNA NOTATKA</div>
+      <h3>Oświecenie</h3>
+      <p>2 strony • Tło historyczne, filozofia, Krasicki, Karpiński, Skąpiec</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#1D5C8A;" href="web/pelne_05_Oswiecenie.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Pe%C5%82ne%20notatki/05_Oswiecenie.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="sec-podzielone">
+    <div class="section-title">Podzielone notatki (pod maturę)</div>
+    
+    <div class="card-item" data-title="pojęcia i terminy maturalne wszystkie definicje od antyku do oświecenia" style="border-left: 5px solid #2C3E50;">
+      <div class="card-era" style="color: #2C3E50;">PRZEKRÓJ PRZEZ 5 EPOK</div>
+      <h3>Pojęcia i terminy maturalne</h3>
+      <p>Wszystkie definicje od Antyku do Oświecenia</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#2C3E50;" href="web/podzielone_01_Pojecia_i_terminy.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Podzielone%20notatki/01_Pojecia_i_terminy.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="filozofie i światopogląd sokrates, platon, stoicyzm, augustynizm, tomizm, kartezjusz, kant, locke" style="border-left: 5px solid #2C3E50;">
+      <div class="card-era" style="color: #2C3E50;">PRZEKRÓJ PRZEZ 5 EPOK</div>
+      <h3>Filozofie i światopogląd</h3>
+      <p>Sokrates, Platon, stoicyzm, augustynizm, tomizm, Kartezjusz, Kant, Locke</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#2C3E50;" href="web/podzielone_02_Filozofie_i_swiatopoglad.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Podzielone%20notatki/02_Filozofie_i_swiatopoglad.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="artyści i twórcy pisarze, poeci, dramaturdzy i malarze 5 epok" style="border-left: 5px solid #2C3E50;">
+      <div class="card-era" style="color: #2C3E50;">PRZEKRÓJ PRZEZ 5 EPOK</div>
+      <h3>Artyści i twórcy</h3>
+      <p>Pisarze, poeci, dramaturdzy i malarze 5 epok</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#2C3E50;" href="web/podzielone_03_Artysci_i_tworcy.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Podzielone%20notatki/03_Artysci_i_tworcy.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="postawy i wzorce osobowe gotowe argumenty pod rozprawkę maturalną" style="border-left: 5px solid #2C3E50;">
+      <div class="card-era" style="color: #2C3E50;">PRZEKRÓJ PRZEZ 5 EPOK</div>
+      <h3>Postawy i wzorce osobowe</h3>
+      <p>Gotowe argumenty pod rozprawkę maturalną</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#2C3E50;" href="web/podzielone_04_Postawy_i_wzorce_osobowe.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Podzielone%20notatki/04_Postawy_i_wzorce_osobowe.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="gatunki i rodzaje literackie epos, tragedia, sonet, tren, fraszka, gawęda, bajka, satyra, komedia" style="border-left: 5px solid #2C3E50;">
+      <div class="card-era" style="color: #2C3E50;">PRZEKRÓJ PRZEZ 5 EPOK</div>
+      <h3>Gatunki i rodzaje literackie</h3>
+      <p>Epos, tragedia, sonet, tren, fraszka, gawęda, bajka, satyra, komedia</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#2C3E50;" href="web/podzielone_05_Gatunki_i_rodzaje_literackie.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Podzielone%20notatki/05_Gatunki_i_rodzaje_literackie.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="motywy, toposy i archetypy vanitas, non omnis moriar, danse macabre, fortuna, hiob, mity" style="border-left: 5px solid #2C3E50;">
+      <div class="card-era" style="color: #2C3E50;">PRZEKRÓJ PRZEZ 5 EPOK</div>
+      <h3>Motywy, toposy i archetypy</h3>
+      <p>Vanitas, non omnis moriar, danse macabre, Fortuna, Hiob, mity</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#2C3E50;" href="web/podzielone_06_Motywy_toposy_i_archetypy.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Podzielone%20notatki/06_Motywy_toposy_i_archetypy.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="środki stylistyczne i język funkcje językowe, styl biblijny, archaizmy, retoryka, środki baroku" style="border-left: 5px solid #2C3E50;">
+      <div class="card-era" style="color: #2C3E50;">PRZEKRÓJ PRZEZ 5 EPOK</div>
+      <h3>Środki stylistyczne i język</h3>
+      <p>Funkcje językowe, styl biblijny, archaizmy, retoryka, środki baroku</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#2C3E50;" href="web/podzielone_07_Srodki_stylistyczne_i_jezyk.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Podzielone%20notatki/07_Srodki_stylistyczne_i_jezyk.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="sztuka, architektura i nurty klasycyzm, romański, gotyk, renesans, barok, sentymentalizm" style="border-left: 5px solid #2C3E50;">
+      <div class="card-era" style="color: #2C3E50;">PRZEKRÓJ PRZEZ 5 EPOK</div>
+      <h3>Sztuka, architektura i nurty</h3>
+      <p>Klasycyzm, romański, gotyk, renesans, barok, sentymentalizm</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#2C3E50;" href="web/podzielone_08_Sztuka_architektura_i_nurty.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Podzielone%20notatki/08_Sztuka_architektura_i_nurty.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="historia, daty i tło epok szybka ściąga chronologiczna" style="border-left: 5px solid #2C3E50;">
+      <div class="card-era" style="color: #2C3E50;">PRZEKRÓJ PRZEZ 5 EPOK</div>
+      <h3>Historia, daty i tło epok</h3>
+      <p>Szybka ściąga chronologiczna</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#2C3E50;" href="web/podzielone_09_Historia_daty_i_tlo_epok.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Podzielone%20notatki/09_Historia_daty_i_tlo_epok.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+    <div class="card-item" data-title="checklista lektur (interaktywna) odhaczaj przeczytane lektury — zapisuje się w telefonie" style="border-left: 5px solid #2C3E50;">
+      <div class="card-era" style="color: #2C3E50;">PRZEKRÓJ PRZEZ 5 EPOK</div>
+      <h3>Checklista lektur (interaktywna)</h3>
+      <p>Odhaczaj przeczytane lektury — zapisuje się w telefonie</p>
+      <div class="card-actions">
+        <a class="btn btn-primary" style="background:#2C3E50;" href="web/podzielone_10_Checklista_lektur_do_przeczytania.html">📱 Czytaj na telefonie</a>
+        <a class="btn btn-secondary" href="Podzielone%20notatki/10_Checklista_lektur_do_przeczytania.pdf" target="_blank">📄 PDF</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const themeBtn = document.getElementById('themeBtn');
+  if (localStorage.getItem('matura_dark') === '1') {
+    document.body.classList.add('dark');
+    themeBtn.textContent = '☀️';
+  }
+  themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    localStorage.setItem('matura_dark', isDark ? '1' : '0');
+    themeBtn.textContent = isDark ? '☀️' : '🌙';
+  });
+
+  const tabs = document.querySelectorAll('.tab-btn');
+  const secPelne = document.getElementById('sec-pelne');
+  const secPodzielone = document.getElementById('sec-podzielone');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const t = btn.dataset.tab;
+      secPelne.classList.toggle('hidden', t === 'podzielone');
+      secPodzielone.classList.toggle('hidden', t === 'pelne');
+    });
+  });
+
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    document.querySelectorAll('.card-item').forEach(card => {
+      card.classList.toggle('hidden', q && !card.dataset.title.includes(q));
+    });
+  });
+</script>
+</body>
+</html>

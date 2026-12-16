@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Środki stylistyczne i język</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #1e242b;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-header {
+    border-bottom: 3px solid #2C3E50;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .doc-badge {
+    display: inline-block;
+    background: #2C3E50;
+    color: #ffffff;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20pt;
+    color: #11161c;
+    margin: 2px 0 4px 0;
+    line-height: 1.15;
+  }
+  .doc-subtitle {
+    font-size: 9.5pt;
+    color: #52606d;
+    margin: 0;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13pt;
+    color: #2C3E50;
+    border-left: 4px solid #2C3E50;
+    padding-left: 8px;
+    margin: 16px 0 8px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #1f2933;
+    margin: 10px 0 4px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 6px 0;
+  }
+  ul, ol {
+    margin: 3px 0 8px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  .lektura-box {
+    background: #fff4ec;
+    border: 2px solid #c93b2b;
+    border-left: 7px solid #c93b2b;
+    border-radius: 4px;
+    padding: 8px 11px;
+    margin: 10px 0 8px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .lektura-title {
+    font-weight: 800;
+    color: #a61e14;
+    font-size: 10.2pt;
+    margin-bottom: 2px;
+  }
+  .lektura-note {
+    font-size: 8.8pt;
+    color: #5c2b26;
+    margin: 0;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #d9e2ec;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 7px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tip-box {
+    background: #eef6ff;
+    border-left: 4px solid #1d5c8a;
+    padding: 7px 10px;
+    margin: 8px 0;
+    font-size: 9.3pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9.2pt;
+  }
+  th {
+    background: #2C3E50;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 700;
+  }
+  td {
+    border: 1px solid #d9e2ec;
+    padding: 5px 8px;
+    vertical-align: top;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .era-tag {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+  .tag-antyk { background: #9A5B13; }
+  .tag-sredniowiecze { background: #2E3A7A; }
+  .tag-renesans { background: #1E6B52; }
+  .tag-barok { background: #7A1F4B; }
+  .tag-oswiecenie { background: #1D5C8A; }
+  .era-section-header {
+    margin-top: 16px;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 12pt;
+    font-weight: 700;
+    border-radius: 4px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .bg-antyk { background: #9A5B13; }
+  .bg-sredniowiecze { background: #2E3A7A; }
+  .bg-renesans { background: #1E6B52; }
+  .bg-barok { background: #7A1F4B; }
+  .bg-oswiecenie { background: #1D5C8A; }
+  .checkbox {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #2C3E50;
+  }
+  strong {
+    color: #102a43;
+  }
+
+  @media screen {
+    body {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 14px 36px 14px;
+      font-size: 16px;
+      line-height: 1.55;
+      background: #ffffff;
+    }
+    .mobile-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d9e2ec;
+      padding: 10px 0;
+      margin: 0 -14px 16px -14px;
+      padding-left: 14px;
+      padding-right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd2d9;
+      color: #1f2933;
+      background: #f8fafc;
+    }
+    .nav-btn-pdf {
+      background: #1d5c8a;
+      color: #ffffff;
+      border-color: #1d5c8a;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 8px 0 12px 0;
+    }
+    .table-wrap table {
+      margin: 0;
+      min-width: 480px;
+    }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <a class="nav-btn" href="../index.html">← Spis notatek</a>
+  <a class="nav-btn nav-btn-pdf" href="../Podzielone%20notatki/07_Srodki_stylistyczne_i_jezyk.pdf" target="_blank">📄 Otwórz PDF</a>
+</div>
+
+  <div class="doc-header">
+    <div class="doc-badge">Matura z języka polskiego — Poziom podstawowy</div>
+    <h1>Środki stylistyczne i język</h1>
+    <p class="doc-subtitle">Kompendium językowe do testu maturalnego ze wszystkich 5 epok</p>
+  </div>
+  
+<div class="era-section-header bg-antyk">1. Antyk — komunikacja, funkcje językowe i styl biblijny</div>
+<p><strong>Akt komunikacji (6 elementów):</strong> Nadawca, Odbiorca, Komunikat, Kod, Kontekst, Kontakt.</p>
+<p><strong>Funkcje językowe:</strong> informatywna (fakty), ekspresywna (uczucia nadawcy), impresywna (wpływ na odbiorcę), poetycka (piękno formy), fatyczna (podtrzymanie kontaktu), metajęzykowa (mówienie o języku).</p>
+<p><strong>Styl biblijny:</strong> podniosłość, paralelizmy składniowe, powtórzenia, anafory, zdania współrzędnie złożone („i”, „a”), symbole, aforyzmy.</p>
+
+<div class="era-section-header bg-sredniowiecze">2. Średniowiecze — archaizmy i styl Bogurodzicy</div>
+<p><strong>Archaizmy w Bogurodzicy:</strong> leksykalne (<em>dziela</em>), fonetyczne (<em>Bogurodzica</em>), fleksyjne (<em>bożycze</em>), składniowe.</p>
+<p><strong>Styl:</strong> paralelizmy składniowe, rymy zewnętrzne i wewnętrzne, wiersz zdaniowy, apostrofa + prośba + refren.</p>
+
+<div class="era-section-header bg-renesans">3. Renesans — retoryka, perswazja i zdrobnienia</div>
+<p><strong>Retoryka i perswazja (Skarga, Kochanowski):</strong> apostrofy, pytania retoryczne, anafory, wyliczenia, porównania.</p>
+<p><strong>Zdrobnienia u Reja:</strong> nadają tekstowi ciepły, serdeczny, ziemiański charakter.</p>
+
+<div class="era-section-header bg-barok">4. Barok — komplet środków stylistycznych (BARDZO WAŻNE)</div>
+<ul>
+  <li><strong>Przerzutnia:</strong> przeniesienie części zdania do kolejnego wersu (dynamika, niepokój).</li>
+  <li><strong>Inwersja:</strong> przestawny szyk wyrazów (podniosłość, składnia łacińska).</li>
+  <li><strong>Antyteza:</strong> zestawienie przeciwieństw (rozdarcie wewnętrzne).</li>
+  <li><strong>Oksymoron:</strong> połączenie sprzecznych wyrazów, np. „żywy trup” (zaskoczenie).</li>
+  <li><strong>Paradoks:</strong> pozornie sprzeczne twierdzenie kryjące głęboką prawdę.</li>
+  <li><strong>Elipsa:</strong> pominięcie wyrazu (skrótowość).</li>
+  <li><strong>Hiperbola:</strong> wyolbrzymienie (ekspresja).</li>
+  <li><strong>Anafora / Epifora:</strong> powtórzenie na początku / końcu wersów (rytmizacja).</li>
+  <li><strong>Wyliczenie, kontrast, paralelizm, synonimy, antonimy.</strong></li>
+  <li><strong>Makaronizmy (Pasek):</strong> wtrącenia łacińskie w języku polskim.</li>
+</ul>
+
+<div class="era-section-header bg-oswiecenie">5. Oświecenie — język jasny i komizm słowny</div>
+<p><strong>Klasycyzm:</strong> jasność, precyzja, brak barokowej przesady (<em>docere, movere, delectare</em>).</p>
+<p><strong>Komizm słowny (Molier):</strong> gra słów, dwuznaczności, zabawne nieporozumienia w dialogach.</p>
+
+</body>
+</html>

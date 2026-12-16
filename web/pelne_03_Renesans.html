@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renesans</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #1e242b;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-header {
+    border-bottom: 3px solid #1E6B52;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .doc-badge {
+    display: inline-block;
+    background: #1E6B52;
+    color: #ffffff;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20pt;
+    color: #11161c;
+    margin: 2px 0 4px 0;
+    line-height: 1.15;
+  }
+  .doc-subtitle {
+    font-size: 9.5pt;
+    color: #52606d;
+    margin: 0;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13pt;
+    color: #1E6B52;
+    border-left: 4px solid #1E6B52;
+    padding-left: 8px;
+    margin: 16px 0 8px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #1f2933;
+    margin: 10px 0 4px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 6px 0;
+  }
+  ul, ol {
+    margin: 3px 0 8px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  .lektura-box {
+    background: #fff4ec;
+    border: 2px solid #c93b2b;
+    border-left: 7px solid #c93b2b;
+    border-radius: 4px;
+    padding: 8px 11px;
+    margin: 10px 0 8px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .lektura-title {
+    font-weight: 800;
+    color: #a61e14;
+    font-size: 10.2pt;
+    margin-bottom: 2px;
+  }
+  .lektura-note {
+    font-size: 8.8pt;
+    color: #5c2b26;
+    margin: 0;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #d9e2ec;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 7px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tip-box {
+    background: #eef6ff;
+    border-left: 4px solid #1d5c8a;
+    padding: 7px 10px;
+    margin: 8px 0;
+    font-size: 9.3pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9.2pt;
+  }
+  th {
+    background: #1E6B52;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 700;
+  }
+  td {
+    border: 1px solid #d9e2ec;
+    padding: 5px 8px;
+    vertical-align: top;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .era-tag {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+  .tag-antyk { background: #9A5B13; }
+  .tag-sredniowiecze { background: #2E3A7A; }
+  .tag-renesans { background: #1E6B52; }
+  .tag-barok { background: #7A1F4B; }
+  .tag-oswiecenie { background: #1D5C8A; }
+  .era-section-header {
+    margin-top: 16px;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 12pt;
+    font-weight: 700;
+    border-radius: 4px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .bg-antyk { background: #9A5B13; }
+  .bg-sredniowiecze { background: #2E3A7A; }
+  .bg-renesans { background: #1E6B52; }
+  .bg-barok { background: #7A1F4B; }
+  .bg-oswiecenie { background: #1D5C8A; }
+  .checkbox {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #2C3E50;
+  }
+  strong {
+    color: #102a43;
+  }
+
+  @media screen {
+    body {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 14px 36px 14px;
+      font-size: 16px;
+      line-height: 1.55;
+      background: #ffffff;
+    }
+    .mobile-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d9e2ec;
+      padding: 10px 0;
+      margin: 0 -14px 16px -14px;
+      padding-left: 14px;
+      padding-right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd2d9;
+      color: #1f2933;
+      background: #f8fafc;
+    }
+    .nav-btn-pdf {
+      background: #1d5c8a;
+      color: #ffffff;
+      border-color: #1d5c8a;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 8px 0 12px 0;
+    }
+    .table-wrap table {
+      margin: 0;
+      min-width: 480px;
+    }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <a class="nav-btn" href="../index.html">← Spis notatek</a>
+  <a class="nav-btn nav-btn-pdf" href="../Pe%C5%82ne%20notatki/03_Renesans.pdf" target="_blank">📄 Otwórz PDF</a>
+</div>
+
+  <div class="doc-header">
+    <div class="doc-badge">Matura z języka polskiego — Poziom podstawowy</div>
+    <h1>Renesans</h1>
+    <p class="doc-subtitle">Kompletna notatka maturalna — poziom podstawowy (100% wymagań GWO)</p>
+  </div>
+  
+<h2>1. Geneza i ogólna specyfika renesansu</h2>
+<ul>
+  <li><strong>Ramy czasowe:</strong> w Europie XIV–XVI w. (kolebka: <strong>Włochy</strong>); w Polsce: koniec XV w. – koniec XVI w. („złoty wiek”).</li>
+  <li><strong>Hasło „ad fontes”:</strong> „do źródeł” — powrót do oryginalnych tekstów starożytnych (greckich i rzymskich) oraz Biblii.</li>
+  <li><strong>Humanizm i antropocentryzm:</strong> człowiek, jego rozum, godność i życie ziemskie stają się głównym tematem kultury (<em>„Człowiekiem jestem i nic, co ludzkie, nie jest mi obce”</em> — Terencjusz).</li>
+  <li><strong>Reformacja:</strong> ruch religijny przeciwko nadużyciom w Kościele (<strong>symonia</strong> — handel godnościami kościelnymi, <strong>nepotyzm</strong> — faworyzowanie krewnych). Główni reformatorzy: <strong>Marcin Luter</strong> (luteranizm), <strong>Jan Kalwin</strong> (kalwinizm).</li>
+  <li><strong>Czynniki rozwoju:</strong> wynalezienie druku przez <strong>Jana Gutenberga</strong> (ok. 1450 r.), rozwój <strong>mecenatu</strong> (opieka władców i możnych nad artystami), wielkie odkrycia geograficzne.</li>
+</ul>
+
+<h2>2. Sztuka i filozofia relacji człowiek–Bóg</h2>
+<ul>
+  <li><strong>Sztuka renesansu:</strong> odkrycie <strong>perspektywy</strong> w malarstwie, zasada <strong><em>mimesis</em></strong> (wierne naśladowanie natury), <strong>klasycyzm</strong> (proporcje, harmonia, symetria, nawiązanie do antyku).</li>
+  <li><strong>Najwybitniejsi artyści:</strong> Leonardo da Vinci, Rafael Santi, Sandro Botticelli, Tycjan, Albrecht Dürer.</li>
+  <li><strong>Relacja człowiek–Bóg:</strong>
+    <ul>
+      <li><strong><em>Homo faber</em>:</strong> człowiek jako dumny, pewny siebie twórca, kowal własnego losu.</li>
+      <li><strong><em>Deus artifex</em>:</strong> Bóg jako Boski Architekt, Artysta, który stworzył harmonijny i piękny świat (widoczne np. w hymnie <em>Czego chcesz od nas, Panie</em> Kochanowskiego oraz u Pico della Mirandoli).</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>3. Najwybitniejsi humaniści i twórcy europejscy</h2>
+<div class="table-wrap"><table>
+  <tr><th>Twórca</th><th>Dzieło / Gatunek</th><th>Główne idee / znaczenie</th></tr>
+  <tr><td><strong>Michel de Montaigne</strong></td><td><em>Próby</em> (twórca <strong>eseju</strong>)</td><td>Esej: swobodna, subiektywna forma łącząca refleksję filozoficzną z literacką.</td></tr>
+  <tr><td><strong>Erazm z Rotterdamu</strong></td><td><em>Pochwała głupoty</em></td><td>Satyra na społeczeństwo i Kościół; prekursor tolerancji i irenizmu (dążenia do pokoju).</td></tr>
+  <tr><td><strong>Thomas Morus</strong></td><td><em>Utopia</em></td><td>Wizja idealnego państwa bez własności prywatnej, gdzie panuje równość i sprawiedliwość.</td></tr>
+  <tr><td><strong>Niccolò Machiavelli</strong></td><td><em>Książę</em> (traktat polityczny)</td><td><strong>Makiawelizm:</strong> skuteczność władzy ponad moralnością („cel uświęca środki”); władca ma być jak lew i lis.</td></tr>
+  <tr><td><strong>Giovanni Boccaccio</strong></td><td><em>Dekameron</em> (np. <em>Sokół</em>)</td><td>Twórca gatunku <strong>noweli</strong> (krótki utwór epicki, jeden wątek, wyraźna puenta).</td></tr>
+  <tr><td><strong>Francesco Petrarka</strong></td><td><em>Sonety do Laury</em></td><td>Twórca <strong>sonetu</strong> (14 wersów: 2 strofy 4-wersowe opisowe + 2 strofy 3-wersowe refleksyjne); idealizacja miłości.</td></tr>
+</table></div>
+
+<h2>4. Literatura polska — Mikołaj Rej i Jan Kochanowski</h2>
+<ul>
+  <li><strong>Mikołaj Rej — <em>Żywot człowieka poczciwego</em>:</strong> przykład literatury parenetycznej dla szlachty ziemiańskiej; pochwała spokojnego, pobożnego życia na wsi zgodnego z rytmem natury; liczne <strong>zdrobnienia</strong> nadają językowi ciepły, serdeczny ton.</li>
+  <li><strong>Jan Kochanowski — życiorys (wymagany!):</strong> wykształcenie w Akademii Krakowskiej, Królewcu i Padwie (<strong><em>poeta doctus</em></strong> — poeta uczony); podróże po Europie; służba na dworach magnackich i królewskim (mecenat, m.in. Piotr Myszkowski, król Zygmunt August); epizod żołnierski; zaangażowanie polityczne; rezygnacja z kariery dworskiej i osiedlenie się w <strong>Czarnolesie</strong> (okres czarnoleski); życie rodzinne, bolesna śmierć córek (zwłaszcza Urszulki).</li>
+  <li><strong><em>Pieśni</em> Kochanowskiego:</strong> nawiązanie do Horacego (zasada <strong><em>imitatio</em></strong> — twórczego naśladowania); topos nieśmiertelnej sławy poetyckiej i poety jako ptaka (<em>Pieśń XXIV, ks. II</em>); <strong>stoicyzm</strong> (cnota najważniejsza, spokój wobec losu), <strong>epikureizm</strong>, <strong>topos Fortuny</strong> (zmienność losu); problematyka obywatelska: <em>Pieśń o spustoszeniu Podola</em> (charakter perswazyjny, apel do szlachty o obronę kraju i rezygnację z prywaty).</li>
+  <li><strong><em>Fraszki</em> Kochanowskiego:</strong> krótkie utwory wierszowane o różnorodnej tematyce (żartobliwe, biesiadne, filozoficzne, miłosne), często zakończone dowcipną puentą.</li>
+  <li><strong><em>Treny</em> Kochanowskiego (szczególnie IX, X, XI, XIX):</strong>
+    <ul>
+      <li><strong>Gatunek:</strong> tren (antyczne <em>epicedium</em> — pieśń żałobna).</li>
+      <li><strong>Nowatorstwo:</strong> stworzenie całego cyklu 19 utworów (zamiast jednego) oraz uczynienie małego dziecka (Urszulki, przyszłej niespełnionej poetki — <em>Tren VI</em>) główną bohaterką.</li>
+      <li><strong>Kryzys światopoglądowy:</strong> w <em>Trenach IX, X, XI</em> załamuje się renesansowy racjonalizm, stoicyzm i wiara w sens cnoty („Fraszka cnota!”).</li>
+      <li><strong>Odrodzenie (<em>Tren XIX albo Sen</em>):</strong> ukazanie się matki poety z Urszulką na ręku; powrót do równowagi duchowej, odnowiony stoicyzm („Ludzkie przygody ludzkie noś”).</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>5. Dramat elżbietański i lektury uzupełniające</h2>
+
+
+<div class="lektura-box">
+  <div class="lektura-title">⚠️ LEKTURA DO PRZECZYTANIA: Makbet — William Szekspir (Lektura obowiązkowa)</div>
+  <p class="lektura-note">W notatce celowo pominięto streszczenie fabuły. Przeczytaj utwór samodzielnie, a poniżej znajdziesz wyłącznie zagadnienia wymagane na maturze.</p>
+</div>
+
+<ul>
+  <li><strong>Dramat elżbietański (przełamanie tragedii antycznej):</strong> brak zasady trzech jedności (akcja trwa długo, zmieniają się miejsca), brak zasady <em>decorum</em> (sceny drastyczne na scenie, mieszanie tragizmu z komizmem), brak chóru, obecność zjaw i czarownic.</li>
+  <li><strong>Makbet jako bohater tragiczny:</strong> <em>Za:</em> szlachetny na początku, uwikłany w przepowiednię. <em>Przeciw:</em> sam podejmuje decyzje o zbrodniach, kieruje nim żądza władzy, nie fatum (Szekspir odrzuca fatum na rzecz wolnej woli).</li>
+  <li><strong>Problematyka władzy i Lady Makbet:</strong> argumenty przeciw zabiciu Dunkana (wierność, gościnność, wdzięczność) vs pokusa władzy; Lady Makbet jako inicjatorka zbrodni, która później popada w <strong>szaleństwo</strong> (motyw obłędu i wyrzutów sumienia).</li>
+</ul>
+
+
+<div class="lektura-box">
+  <div class="lektura-title">⚠️ LEKTURA DO PRZECZYTANIA: Kazania sejmowe — ks. Piotr Skarga (Lektura uzupełniająca)</div>
+  <p class="lektura-note">W notatce celowo pominięto streszczenie fabuły. Przeczytaj utwór samodzielnie, a poniżej znajdziesz wyłącznie zagadnienia wymagane na maturze.</p>
+</div>
+
+<ul>
+  <li><strong>Kontekst:</strong> <strong>kontrreformacja</strong> (odnowa Kościoła katolickiego i walka z reformacją).</li>
+  <li><strong>Retoryka i perswazja:</strong> wzorzec dobrej mowy retorycznej (apostrofy, pytania retoryczne, anafory, wyliczenia, porównania); <strong>topos ojczyzny jako tonącego okrętu</strong> (wezwanie do jedności i naprawy państwa).</li>
+</ul>
+
+
+<div class="lektura-box">
+  <div class="lektura-title">⚠️ LEKTURA DO PRZECZYTANIA: Romeo i Julia — William Szekspir (Lektura uzupełniająca)</div>
+  <p class="lektura-note">W notatce celowo pominięto streszczenie fabuły. Przeczytaj utwór samodzielnie, a poniżej znajdziesz wyłącznie zagadnienia wymagane na maturze.</p>
+</div>
+
+<ul>
+  <li><strong>Wymaganie:</strong> znajomość treści utworu (dramat o tragicznej miłości ponad podziałami rodowymi).</li>
+</ul>
+
+<h2>6. Kluczowe pojęcia</h2>
+<ul>
+  <li><strong>Humanizm:</strong> prąd umysłowy stawiający człowieka i jego rozwój w centrum zainteresowań.</li>
+  <li><strong>Antropocentryzm:</strong> uznanie człowieka za najważniejszy punkt odniesienia w świecie.</li>
+  <li><strong>Utopia:</strong> wizja idealnego, sprawiedliwego państwa lub społeczeństwa, niemożliwego do zrealizowania.</li>
+  <li><strong>Horacjanizm:</strong> nawiązywanie w poezji do filozofii i stylu Horacego (stoicyzm, epikureizm, złoty środek).</li>
+  <li><strong>Perswazja:</strong> przekonywanie odbiorcy do swoich racji.</li>
+  <li><strong>„Non omnis moriar”:</strong> „nie wszystek umrę” — topos nieśmiertelności poety dzięki jego dziełom.</li>
+  <li><strong>Determinizm i indeterminizm:</strong> determinizm — los człowieka jest z góry określony (np. przez fatum); indeterminizm — człowiek ma wolną wolę i sam decyduje o swoim losie.</li>
+</ul>
+
+</body>
+</html>

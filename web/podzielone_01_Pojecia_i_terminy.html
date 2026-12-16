@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pojęcia i terminy maturalne</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #1e242b;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-header {
+    border-bottom: 3px solid #2C3E50;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .doc-badge {
+    display: inline-block;
+    background: #2C3E50;
+    color: #ffffff;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20pt;
+    color: #11161c;
+    margin: 2px 0 4px 0;
+    line-height: 1.15;
+  }
+  .doc-subtitle {
+    font-size: 9.5pt;
+    color: #52606d;
+    margin: 0;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13pt;
+    color: #2C3E50;
+    border-left: 4px solid #2C3E50;
+    padding-left: 8px;
+    margin: 16px 0 8px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #1f2933;
+    margin: 10px 0 4px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 6px 0;
+  }
+  ul, ol {
+    margin: 3px 0 8px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  .lektura-box {
+    background: #fff4ec;
+    border: 2px solid #c93b2b;
+    border-left: 7px solid #c93b2b;
+    border-radius: 4px;
+    padding: 8px 11px;
+    margin: 10px 0 8px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .lektura-title {
+    font-weight: 800;
+    color: #a61e14;
+    font-size: 10.2pt;
+    margin-bottom: 2px;
+  }
+  .lektura-note {
+    font-size: 8.8pt;
+    color: #5c2b26;
+    margin: 0;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #d9e2ec;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 7px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tip-box {
+    background: #eef6ff;
+    border-left: 4px solid #1d5c8a;
+    padding: 7px 10px;
+    margin: 8px 0;
+    font-size: 9.3pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9.2pt;
+  }
+  th {
+    background: #2C3E50;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 700;
+  }
+  td {
+    border: 1px solid #d9e2ec;
+    padding: 5px 8px;
+    vertical-align: top;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .era-tag {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+  .tag-antyk { background: #9A5B13; }
+  .tag-sredniowiecze { background: #2E3A7A; }
+  .tag-renesans { background: #1E6B52; }
+  .tag-barok { background: #7A1F4B; }
+  .tag-oswiecenie { background: #1D5C8A; }
+  .era-section-header {
+    margin-top: 16px;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 12pt;
+    font-weight: 700;
+    border-radius: 4px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .bg-antyk { background: #9A5B13; }
+  .bg-sredniowiecze { background: #2E3A7A; }
+  .bg-renesans { background: #1E6B52; }
+  .bg-barok { background: #7A1F4B; }
+  .bg-oswiecenie { background: #1D5C8A; }
+  .checkbox {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #2C3E50;
+  }
+  strong {
+    color: #102a43;
+  }
+
+  @media screen {
+    body {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 14px 36px 14px;
+      font-size: 16px;
+      line-height: 1.55;
+      background: #ffffff;
+    }
+    .mobile-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d9e2ec;
+      padding: 10px 0;
+      margin: 0 -14px 16px -14px;
+      padding-left: 14px;
+      padding-right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd2d9;
+      color: #1f2933;
+      background: #f8fafc;
+    }
+    .nav-btn-pdf {
+      background: #1d5c8a;
+      color: #ffffff;
+      border-color: #1d5c8a;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 8px 0 12px 0;
+    }
+    .table-wrap table {
+      margin: 0;
+      min-width: 480px;
+    }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <a class="nav-btn" href="../index.html">← Spis notatek</a>
+  <a class="nav-btn nav-btn-pdf" href="../Podzielone%20notatki/01_Pojecia_i_terminy.pdf" target="_blank">📄 Otwórz PDF</a>
+</div>
+
+  <div class="doc-header">
+    <div class="doc-badge">Matura z języka polskiego — Poziom podstawowy</div>
+    <h1>Pojęcia i terminy maturalne</h1>
+    <p class="doc-subtitle">Przekrojowe kompendium pojęć ze wszystkich 5 epok (poziom podstawowy)</p>
+  </div>
+  
+<div class="era-section-header bg-antyk">1. Antyk (Starożytność + Biblia)</div>
+<ul>
+  <li><strong>Antyk vs Starożytność:</strong> Starożytność to cała epoka (IV tys. p.n.e. – 476 r. n.e.); Antyk to wyłącznie kultura Grecji i Rzymu.</li>
+  <li><strong>Antropocentryzm:</strong> pogląd stawiający człowieka w centrum zainteresowania świata i kultury.</li>
+  <li><strong>Archetyp:</strong> pierwotny, uniwersalny wzorzec postaci lub sytuacji (np. Hiob, Prometeusz).</li>
+  <li><strong>Topos:</strong> powtarzający się motyw/temat w kulturze (np. <em>non omnis moriar</em>, <em>vanitas</em>).</li>
+  <li><strong>Poetyka / Retoryka:</strong> poetyka — nauka o budowie dzieła literackiego; retoryka — sztuka pięknego i przekonującego mówienia.</li>
+  <li><strong>Alegoria vs Symbol:</strong> alegoria ma jedno utrwalone znaczenie (np. waga = sprawiedliwość); symbol jest wieloznaczny.</li>
+  <li><strong>Archaizm:</strong> wyraz lub forma językowa wyszła z użycia.</li>
+  <li><strong>Perswazja:</strong> przekonywanie odbiorcy do swoich racji.</li>
+  <li><strong>Teodycea:</strong> próba pogodzenia istnienia zła i cierpienia z dobrocią i wszechmocą Boga.</li>
+  <li><strong>Pojęcia tragedii:</strong> <em>tragizm</em> (konflikt równorzędnych racji), <em>hybris</em> (pycha), <em>hamartia</em> (wina tragiczna), <em>fatum</em> (przeznaczenie), <em>patos</em> (podniosłość), <em>katharsis</em> (oczyszczenie), <em>mimesis</em> (naśladowanie), <em>decorum</em> (jednolitość stylu), <em>trzy jedności</em>.</li>
+</ul>
+
+<div class="era-section-header bg-sredniowiecze">2. Średniowiecze</div>
+<ul>
+  <li><strong>Teocentryzm:</strong> Bóg jako centrum wszechświata i ludzkiego życia.</li>
+  <li><strong>Uniwersalizm średniowieczny:</strong> jedność kultury europejskiej oparta na chrześcijaństwie i łacinie.</li>
+  <li><strong>Asceza:</strong> dobrowolne wyrzeczenie się przyjemności i umartwianie ciała dla zbawienia.</li>
+  <li><strong>Etos rycerski:</strong> zbiór wartości idealnego rycerza (honor, odwaga, wierność Bogu, królowi i ojczyźnie).</li>
+  <li><strong>Ars (bene) moriendi:</strong> sztuka dobrego umierania.</li>
+  <li><strong>Groteska:</strong> kategoria estetyczna łącząca sprzeczności (np. strach i komizm w <em>Rozmowie Mistrza Polikarpa ze Śmiercią</em>).</li>
+  <li><strong>Pieta:</strong> wizerunek Maryi trzymającej na kolanach martwego Jezusa.</li>
+  <li><strong>Literatura parenetyczna:</strong> literatura dydaktyczna tworząca wzorce osobowe.</li>
+  <li><strong>Trawestacja:</strong> przeróbka znanego utworu z zachowaniem jego podstawowej struktury.</li>
+</ul>
+
+<div class="era-section-header bg-renesans">3. Renesans</div>
+<ul>
+  <li><strong>Ad fontes:</strong> „do źródeł” — powrót do oryginalnych tekstów antyku i Biblii.</li>
+  <li><strong>Humanizm:</strong> prąd umysłowy stawiający człowieka i jego rozwój w centrum zainteresowań.</li>
+  <li><strong>Utopia:</strong> wizja idealnego, sprawiedliwego państwa niemożliwego do zrealizowania.</li>
+  <li><strong>Horacjanizm:</strong> nawiązywanie do filozofii i stylu Horacego (stoicyzm, epikureizm, złoty środek).</li>
+  <li><strong>„Non omnis moriar”:</strong> „nie wszystek umrę” — nieśmiertelność poety dzięki jego dziełom.</li>
+  <li><strong>Determinizm i indeterminizm:</strong> determinizm — los z góry określony (fatum); indeterminizm — wolna wola człowieka.</li>
+  <li><strong>Symonia i nepotyzm:</strong> handel godnościami kościelnymi / faworyzowanie krewnych (powody reformacji).</li>
+  <li><strong>Imitatio:</strong> twórcze naśladowanie mistrzów antycznych (np. Kochanowski naśladujący Horacego).</li>
+</ul>
+
+<div class="era-section-header bg-barok">4. Barok</div>
+<ul>
+  <li><strong>Koncept:</strong> zaskakujący, wyszukany pomysł konstrukcyjny w utworze.</li>
+  <li><strong>Marinizm:</strong> nurt poezji barokowej oparty na koncepcie i wirtuozerii formy.</li>
+  <li><strong>Kontrast:</strong> zestawienie wyraźnie przeciwstawnych elementów (np. życie–śmierć, światło–cień).</li>
+  <li><strong>Paradoks:</strong> sformułowanie pozornie sprzeczne, ale kryjące głęboką prawdę.</li>
+  <li><strong>Makaronizm:</strong> wtrącenie obcojęzyczne (np. łacińskie) w tekście polskim.</li>
+  <li><strong>Sarmacki mesjanizm:</strong> przekonanie szlachty, że Polska jest „przedmurzem chrześcijaństwa”.</li>
+</ul>
+
+<div class="era-section-header bg-oswiecenie">5. Oświecenie</div>
+<ul>
+  <li><strong>Tabula rasa:</strong> „czysta tablica” — umysł człowieka przy narodzinach jest czysty i zapisuje się przez doświadczenie (J. Locke).</li>
+  <li><strong>Zabobon:</strong> przesąd, fałszywe wierzenie wynikające z niewiedzy.</li>
+  <li><strong>Hasło „docere, movere, delectare”:</strong> „uczyć, wzruszać, bawić” — trzy cele literatury klasycystycznej.</li>
+  <li><strong>Deizm / Ateizm / Libertynizm:</strong> deizm (Bóg stworzył świat, ale nie ingeruje), ateizm (brak Boga), libertynizm (swoboda obyczajowa).</li>
+</ul>
+
+</body>
+</html>
