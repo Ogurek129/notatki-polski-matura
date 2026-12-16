@@ -173,6 +173,11 @@
   .bg-renesans { background: #1E6B52; }
   .bg-barok { background: #7A1F4B; }
   .bg-oswiecenie { background: #1D5C8A; }
+  .bg-romantyzm { background: #5B2C6F; }
+  .bg-pozytywizm { background: #6E5A1E; }
+  .bg-mloda_polska { background: #115E59; }
+  .bg-dwudziestolecie { background: #9A3412; }
+  .bg-wspolczesnosc { background: #334155; }
   .checkbox {
     font-size: 12pt;
     font-weight: bold;
@@ -371,6 +376,25 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const known = li.classList.toggle('is-known');
+        localStorage.setItem(key, known ? '1' : '0');
+        updateFilterUI();
+      });
+    });
+    document.querySelectorAll('p').forEach(p => {
+      if (p.classList.contains('doc-subtitle') || p.classList.contains('lektura-note') || p.classList.contains('tip-box')) return;
+      idx++;
+      const key = 'matura_know_' + pageKey + '_' + idx;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'know-btn';
+      btn.title = 'Oznacz jako opanowane';
+      btn.textContent = '✓';
+      p.insertBefore(btn, p.firstChild);
+      if (localStorage.getItem(key) === '1') p.classList.add('is-known');
+      items.push(p);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const known = p.classList.toggle('is-known');
         localStorage.setItem(key, known ? '1' : '0');
         updateFilterUI();
       });

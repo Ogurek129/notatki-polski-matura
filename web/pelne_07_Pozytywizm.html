@@ -426,6 +426,25 @@
         updateFilterUI();
       });
     });
+    document.querySelectorAll('p').forEach(p => {
+      if (p.classList.contains('doc-subtitle') || p.classList.contains('lektura-note') || p.classList.contains('tip-box')) return;
+      idx++;
+      const key = 'matura_know_' + pageKey + '_' + idx;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'know-btn';
+      btn.title = 'Oznacz jako opanowane';
+      btn.textContent = '✓';
+      p.insertBefore(btn, p.firstChild);
+      if (localStorage.getItem(key) === '1') p.classList.add('is-known');
+      items.push(p);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const known = p.classList.toggle('is-known');
+        localStorage.setItem(key, known ? '1' : '0');
+        updateFilterUI();
+      });
+    });
     document.querySelectorAll('table tr').forEach(tr => {
       const firstTd = tr.querySelector('td');
       if (!firstTd || firstTd.hasAttribute('colspan')) return;
