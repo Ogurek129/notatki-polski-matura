@@ -236,6 +236,45 @@
     }
     h1 { font-size: 24px; }
     h2 { font-size: 18px; }
+    .know-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      margin-right: 7px;
+      border-radius: 4px;
+      border: 1px solid #cbd2d9;
+      background: transparent;
+      color: transparent;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.35;
+      vertical-align: middle;
+      padding: 0;
+      flex-shrink: 0;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .know-btn:hover { opacity: 0.75; }
+    .is-known > .know-btn,
+    tr.is-known td:first-child .know-btn {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+      opacity: 0.85;
+    }
+    .is-known {
+      opacity: 0.45;
+    }
+    body.only-unknown .is-known {
+      display: none !important;
+    }
+    .nav-btn-filter.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
   }
 
 </style>
@@ -244,7 +283,10 @@
 
 <div class="mobile-topbar">
   <a class="nav-btn" href="../index.html">← Spis notatek</a>
-  <a class="nav-btn nav-btn-pdf" href="../Pe%C5%82ne%20notatki/02_Sredniowiecze.pdf" target="_blank">📄 Otwórz PDF</a>
+  <div style="display:flex;gap:6px;align-items:center;">
+    <button type="button" class="nav-btn nav-btn-filter" id="filterToggle">👁️ Wszystko</button>
+    <a class="nav-btn nav-btn-pdf" href="../Pe%C5%82ne%20notatki/02_Sredniowiecze.pdf" target="_blank">📄 PDF</a>
+  </div>
 </div>
 
   <div class="doc-header">
@@ -378,5 +420,95 @@
   <li><strong>Memento mori / Danse macabre / Hagiografia:</strong> <em>memento mori</em> („pamiętaj o śmierci”); <em>danse macabre</em> (taniec śmierci — równość stanów); <em>hagiografia</em> (żywoty świętych).</li>
 </ul>
 
+
+<script>
+(function() {
+  const pageKey = 'pelne_02_Sredniowiecze';
+  const isChecklist = false;
+  const filterBtn = document.getElementById('filterToggle');
+  let items = [];
+
+  function updateFilterUI() {
+    const onlyUnknown = document.body.classList.contains('only-unknown');
+    const left = items.filter(el => !el.classList.contains('is-known')).length;
+    if (onlyUnknown) {
+      filterBtn.classList.add('active');
+      filterBtn.textContent = '🎯 Do nauki (' + left + ')';
+    } else {
+      filterBtn.classList.remove('active');
+      filterBtn.textContent = '👁️ Wszystko';
+    }
+  }
+
+  if (isChecklist) {
+    document.querySelectorAll('.lektura-cb').forEach(cb => {
+      const row = cb.closest('tr');
+      const key = 'matura_' + cb.dataset.id;
+      const checked = localStorage.getItem(key) === '1';
+      cb.checked = checked;
+      if (row) {
+        row.classList.toggle('is-known', checked);
+        items.push(row);
+      }
+      cb.addEventListener('change', () => {
+        localStorage.setItem(key, cb.checked ? '1' : '0');
+        if (row) row.classList.toggle('is-known', cb.checked);
+        updateFilterUI();
+      });
+    });
+  } else {
+    let idx = 0;
+    document.querySelectorAll('li').forEach(li => {
+      if (li.querySelector('ul, ol')) return;
+      idx++;
+      const key = 'matura_know_' + pageKey + '_' + idx;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'know-btn';
+      btn.title = 'Oznacz jako opanowane';
+      btn.textContent = '✓';
+      li.insertBefore(btn, li.firstChild);
+      if (localStorage.getItem(key) === '1') li.classList.add('is-known');
+      items.push(li);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const known = li.classList.toggle('is-known');
+        localStorage.setItem(key, known ? '1' : '0');
+        updateFilterUI();
+      });
+    });
+    document.querySelectorAll('table tr').forEach(tr => {
+      const firstTd = tr.querySelector('td');
+      if (!firstTd || firstTd.hasAttribute('colspan')) return;
+      idx++;
+      const key = 'matura_know_' + pageKey + '_' + idx;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'know-btn';
+      btn.title = 'Oznacz jako opanowane';
+      btn.textContent = '✓';
+      firstTd.insertBefore(btn, firstTd.firstChild);
+      if (localStorage.getItem(key) === '1') tr.classList.add('is-known');
+      items.push(tr);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const known = tr.classList.toggle('is-known');
+        localStorage.setItem(key, known ? '1' : '0');
+        updateFilterUI();
+      });
+    });
+  }
+
+  if (localStorage.getItem('matura_filter_only_unknown') === '1') {
+    document.body.classList.add('only-unknown');
+  }
+  updateFilterUI();
+  filterBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('only-unknown');
+    localStorage.setItem('matura_filter_only_unknown', on ? '1' : '0');
+    updateFilterUI();
+  });
+})();
+</script>
 </body>
 </html>
